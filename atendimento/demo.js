@@ -149,6 +149,7 @@
         }
         else if (s2 === 'registro') P.registro = Object.assign(P.registro || {}, o.campos);
         else if (s2 === 'arquivo') { var ar2 = { id: id(), quando: hoje(), projetoId: P.id, origem: adv ? 'advogada' : 'wilson', categoria: o.categoria, nome: o.nome, url: PDF }; d.arquivos.push(ar2); r = ar2; }
+        else if (s2 === 'os') { var ar4 = { id: id(), quando: hoje(), projetoId: P.id, origem: 'wilson', categoria: 'os', nome: 'Ordem de Serviço.pdf', url: PDF }; d.arquivos.push(ar4); r = ar4; }
         else if (s2 === 'procuracao') { var ar3 = { id: id(), quando: hoje(), projetoId: P.id, origem: 'wilson', categoria: 'procuracao_modelo', nome: 'Procuração.pdf', url: PDF }; d.arquivos.push(ar3); r = ar3; }
         else if (s2 === 'cliente') { var c3 = acha(d.clientes, o.clienteId); ['nome', 'empresa', 'whatsapp', 'email', 'obs'].forEach(function (k) { if (o[k] !== undefined) c3[k] = o[k]; }); }
         else if (s2 === 'comunicado') { var cm = o.comunicado; if (cm.remover) d.comunicados = d.comunicados.filter(function (x) { return x.id !== cm.id; }); else { var e2 = acha(d.comunicados, cm.id); if (!e2) { e2 = { id: id(), criado: hoje() }; d.comunicados.push(e2); } Object.assign(e2, cm); r = e2; } }
