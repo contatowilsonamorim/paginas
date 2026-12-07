@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seu atendimento · Wilson Amorim</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Seu atendimento está aqui.">
+<meta property="og:description" content="Acompanhe cada etapa do seu projeto · Wilson Amorim | Comunicação Estratégica">
+<meta property="og:image" content="https://www.wilsonamorim.com.br/atendimento/og-cliente.png">
+<meta name="theme-color" content="#F5F5F2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div id="demo"></div>
+<main class="wrap" id="app"><div class="ld">Carregando o seu atendimento…</div></main>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="../config.js"></script>
+<script src="../servicos.js"></script>
+<script src="../app.js"></script>
+<script src="../demo.js"></script>
+<script>
+(function () {
+  var U = ATDUI, $ = U.$, $$ = U.$$, esc = U.esc, brl = U.brl;
+  var token = new URLSearchParams(location.search).get('c') || '';
+  var app = $('#app'), V = null;
+  if (!window.ATD_API) $('#demo').innerHTML = '<div class="demo">Modo demonstração: nada é enviado de verdade.</div>';
+
+  function carregar() {
+    if (!token) { app.innerHTML = U.topo() + '<h2>Link incompleto.</h2><p class="mt">Abra o link exatamente como recebeu no WhatsApp.</p><a class="btn zap" href="' + U.zap('Olá, Wilson! Meu link de atendimento não abriu.') + '">Falar com o Wilson</a>'; return; }
+    U.api('cliente.ver', { token: token }).then(function (v) { V = v; tela(); }).catch(function (e) {
+      app.innerHTML = U.topo() + '<h2>Não encontramos este link.</h2><p class="mt">' + esc(e.message) + '</p><a class="btn zap" href="' + U.zap('Olá, Wilson! Meu link de atendimento não abriu.') + '">Falar com o Wilson</a>';
+    });
+  }
+  function enviar(acao, d) { return U.api('cliente.' + acao, Object.assign({ token: token }, d || {})); }
+  function etapaNome(e) { return (ATD.ETAPAS[e] || { nome: e }).nome; }
+  function servNome(id) { var s = ATD.servico(id); return s ? s.nome : id; }
+  function registro() { return V.projeto.servicos.indexOf('registro') >= 0; }
+  function soRegistro() { return V.projeto.servicos.length === 1 && V.projeto.servicos[0] === 'registro'; }
+  function docs(cat) { return (V.arquivos || []).filter(function (a) { return a.categoria === cat; }); }
+
+  function tela() {
+    var p = V.projeto, et = p.etapas, i = et.indexOf(p.etapa), primeiro = String(V.cliente.nome || '').split(' ')[0];
+    var html = U.topo(soRegistro() ? 'Registro de Marca' : 'Seu atendimento');
+    (V.avisos || []).forEach(function (a) { html += '<div class="aviso"><span><b>' + esc(a.titulo) + '.</b> ' + esc(a.texto) + '</span></div>'; });
+    html += '<h1>Olá, ' + esc(primeiro) + '.</h1><p class="mt">' + esc(p.titulo || p.servicos.map(servNome).join(' + ')) + (V.cliente.empresa && String(p.titulo).indexOf(V.cliente.empresa) < 0 ? ' · ' + esc(V.cliente.empresa) : '') + '</p>';
+    html += '<div id="agora"></div>';
+    html += '<span class="lbl">Etapas</span><div class="card"><ul class="tl">' + et.map(function (e, k) {
+      var cls = k < i ? 'ok' : k === i ? 'at' : 'ft';
+      return '<li class="' + cls + '"><span class="d">' + (k < i ? '✓' : k + 1) + '</span><span>' + (k === i ? '<b>' + esc(etapaNome(e)) + '</b><small>agora</small>' : esc(etapaNome(e))) + '</span></li>';
+    }).join('') + '</ul></div>';
+    if (registro()) html += '<div class="aviso"><span><b>Cuidado com golpes.</b> Não pague boletos nem responda e-mails sobre o seu registro. Tudo acontece somente por este link.</span></div>';
+    var outros = (V.arquivos || []).filter(function (a) { return ['parecer', 'certificado', 'proposta'].indexOf(a.categoria) >= 0; });
+    if (outros.length) html += '<span class="lbl">Documentos</span><div class="card">' + outros.map(function (a) { return '<div class="ln"><span>' + esc(a.nome) + '</span><a class="lnk" href="' + esc(a.url) + '" target="_blank" rel="noopener">Abrir</a></div>'; }).join('') + '</div>';
+    html += '<span class="lbl">Sobre o serviço</span>' + p.servicos.map(function (id) {
+      var s = ATD.servico(id); if (!s) return '';
+      return '<div class="card"><h3>' + esc(s.nome) + '</h3><details class="mais"><summary>O que está incluído</summary><ul>' + s.inclui.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + (s.info ? '<p class="pq" style="margin:10px 0 0">' + esc(s.info) + '</p>' : '') + '</details></div>';
+    }).join('');
+    html += '<span class="lbl">Precisa falar comigo?</span><div class="card"><textarea class="campo" id="msg" placeholder="Escreva sua dúvida ou recado. Eu recebo na hora."></textarea><div style="height:10px"></div><button class="btn sec" id="msgEnv">Enviar mensagem</button><div style="height:8px"></div><a class="btn zap" target="_blank" rel="noopener" href="' + U.zap('Olá, Wilson! Sobre o meu projeto (' + p.servicos.map(servNome).join(', ') + '):') + '">Ou chame no WhatsApp</a></div>';
+    html += '<p class="pq mt" style="text-align:center;margin-top:28px">Wilson Amorim | Comunicação Estratégica<br>wilsonamorim.com.br · @wilsonamorimbr</p>';
+    app.innerHTML = html;
+    $('#msgEnv').onclick = function () {
+      var t = $('#msg').value.trim(); if (!t) return U.toast('Escreva a mensagem.');
+      var b = this; b.disabled = true; enviar('mensagem', { texto: t }).then(function () { $('#msg').value = ''; U.toast('Mensagem enviada. Já fui avisado.'); }).catch(function (e) { U.toast(e.message); }).then(function () { b.disabled = false; });
+    };
+    agora($('#agora'));
+  }
+
+  /* ---------- O que fazer agora (por etapa) ---------- */
+  function agora(el) {
+    var e = V.projeto.etapa, E = ATD.ETAPAS[e] || {}, h = '';
+    var bloco = function (titulo, texto, extra) { return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">' + titulo + '</h2>' + (texto ? '<p class="mt">' + texto + '</p>' : '') + (extra || '') + '</div>'; };
+
+    if (e === 'orcamento') h = bloco('Proposta em preparação', 'Recebi o seu pedido. A proposta personalizada aparece aqui e eu te aviso no WhatsApp.');
+    else if (e === 'proposta') h = V.proposta ? propostaHtml() : bloco('Proposta em preparação', 'Ela aparece aqui assim que estiver pronta.');
+    else if (e === 'os') h = bloco('Ordem de serviço', 'Proposta aprovada. Confirme seus dados uma única vez: eles servem para a ordem de serviço e para todo o projeto.', '<button class="btn" id="go">Preencher dados (2 min)</button>');
+    else if (e === 'titular') h = bloco('Dados do titular', 'Com eles a advogada prepara a procuração. Você preenche só uma vez.', '<button class="btn" id="go">Preencher dados</button>');
+    else if (e === 'pagamento') h = pagamentoHtml();
+    else if (e === 'briefing') h = briefingHtml();
+    else if (e === 'producao') h = bloco('Em produção', 'Briefing recebido. Seu projeto está sendo criado. Eu aviso no WhatsApp quando estiver pronto para a apresentação.');
+    else if (e === 'apresentacao') h = bloco('Pronto para apresentar', 'Vamos combinar o melhor horário? A apresentação pode ser por videochamada.', '<a class="btn zap" target="_blank" rel="noopener" href="' + U.zap('Olá, Wilson! Vamos agendar a apresentação do meu projeto?') + '">Agendar pelo WhatsApp</a>');
+    else if (e === 'entrega' || e === 'certificado') h = entregaHtml(e === 'certificado');
+    else if (e === 'finalizado') h = bloco('Projeto finalizado', 'Nossa gratidão pela confiança. Que Deus abençoe ricamente cada um dos seus projetos. Conte sempre conosco.', (V.entrega && !V.entrega.expirado ? '<button class="btn sec" id="verArq">Ver meus arquivos</button><div style="height:8px"></div>' : '') + '<a class="btn zap" target="_blank" rel="noopener" href="' + U.zap('Olá, Wilson! Quero indicar um contato para você:') + '">Indicar alguém</a>');
+    else if (e === 'viabilidade') h = bloco('Pesquisa de viabilidade', V.registro.viabilidade ? 'Resultado: <b>' + esc(V.registro.viabilidade) + '</b>. ' + esc(V.registro.notas || '') : 'A advogada está verificando se a sua marca está livre para registro. Você recebe o resultado aqui.', docsHtml('parecer'));
+    else if (e === 'gru1' || e === 'gru2') h = gruHtml(e);
+    else if (e === 'procuracao') h = procuracaoHtml();
+    else if (e === 'protocolo' || e === 'acompanhamento') h = bloco(esc(E.nome), esc(E.cliente) + (V.registro.processo ? '<br>Nº do processo no INPI: <b>' + esc(V.registro.processo) + '</b>' : '') + (V.registro.notas ? '<br>' + esc(V.registro.notas) : ''));
+    else h = bloco(esc(E.nome || e), esc(E.cliente || ''));
+    el.innerHTML = h;
+    ligar(el);
+  }
+
+  function docsHtml(cat) { var d = docs(cat); return d.length ? d.map(function (a) { return '<a class="btn sec" style="margin-top:8px" target="_blank" rel="noopener" href="' + esc(a.url) + '">Abrir ' + esc(a.nome) + '</a>'; }).join('') : ''; }
+
+  function propostaHtml() {
+    var pr = V.proposta, itens = pr.itens || [];
+    return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">Sua proposta</h2>' +
+      (pr.intro ? '<p class="mt">' + esc(pr.intro) + '</p>' : '') +
+      itens.map(function (it) { return '<div class="ln"><span>' + esc(it.desc) + '</span>' + (it.valor ? '<b>' + brl(it.valor) + '</b>' : '') + '</div>'; }).join('') +
+      '<div style="margin:16px 0 4px" class="pq mt">Investimento</div><div class="tot">' + brl(pr.total) + '</div>' +
+      (pr.condicoes ? '<p class="pq" style="margin-top:6px">' + esc(pr.condicoes) + '</p>' : '') +
+      (pr.prazo ? '<div class="ln"><span class="mt">Prazo</span><b>' + esc(pr.prazo) + '</b></div>' : '') +
+      (pr.validade ? '<div class="ln"><span class="mt">Válida até</span><b>' + U.data(pr.validade) + '</b></div>' : '') +
+      (pr.obs ? '<p class="pq mt" style="margin-top:10px">' + esc(pr.obs) + '</p>' : '') + docsHtml('proposta') +
+      '<div style="height:14px"></div><button class="btn" id="aprovar">Aprovar proposta</button><div style="height:8px"></div><button class="btn lev" id="duvida">Tenho uma dúvida</button></div>';
+  }
+
+  function pagamentoHtml() {
+    var pend = (V.pagamentos || []).filter(function (x) { return x.status !== 'confirmado'; }), atual = pend[0];
+    var lista = (V.pagamentos || []).map(function (x) {
+      var t = x.status === 'confirmado' ? '<span class="tag ok">Pago</span>' : x.status === 'enviado' ? '<span class="tag">Em conferência</span>' : '<span class="tag ac">Pendente</span>';
+      return '<div class="ln"><span>' + esc(x.descricao) + '<br><b>' + brl(x.valor) + '</b></span>' + t + '</div>';
+    }).join('');
+    if (!atual) return '<div class="card bd" style="margin-top:18px"><h2>Pagamentos</h2>' + (lista || '<p class="mt">Os valores aparecem aqui após a proposta.</p>') + '</div>';
+    var codigo = U.pix(V.pix, atual.valor, 'WA' + token.slice(0, 8));
+    return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">' + esc(atual.descricao) + '</h2><div class="tot">' + brl(atual.valor) + '</div>' +
+      (atual.status === 'enviado' ? '<p class="mt">Comprovante recebido. Estou conferindo e libero a próxima etapa em seguida.</p>' :
+      '<div class="qr">' + U.qrSvg(codigo) + '</div><button class="btn" id="copPix">Copiar código PIX</button>' +
+      '<p class="pq mt" style="text-align:center;margin:10px 0 0">Favorecido: ' + esc(V.pix.nome) + ' · Chave CNPJ</p>' +
+      '<div style="height:14px"></div><label class="up"><input type="file" id="comp" accept="image/*,application/pdf"><b>Enviar comprovante</b><span>Foto ou PDF</span></label>') +
+      '<div style="margin-top:16px">' + lista + '</div></div>';
+  }
+
+  function briefingHtml() {
+    var servs = V.projeto.servicos.filter(function (s) { return !(s === 'registro' && !soRegistro()) || true; });
+    return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">Briefing</h2><p class="mt">Perguntas práticas, pelo celular. Salva a cada etapa: pode parar e voltar quando quiser. Não precisa ser texto final.</p>' +
+      servs.map(function (id) {
+        var r = V.respostas[id], st = r && r.final ? '<span class="tag ok">Enviado</span>' : r ? '<span class="tag">Em andamento</span>' : '<span class="tag ac">Começar</span>';
+        return '<button class="btn sec" style="justify-content:space-between;margin-top:8px" data-brief="' + id + '"><span>' + esc(servNome(id)) + '</span>' + st + '</button>';
+      }).join('') + '</div>';
+  }
+
+  function entregaHtml(cert) {
+    var en = V.entrega;
+    if (!en) return '<div class="card bd" style="margin-top:18px"><h2>' + (cert ? 'Certificado' : 'Entrega') + '</h2><p class="mt">Os arquivos aparecem aqui em instantes.</p></div>';
+    if (en.expirado) return '<div class="card bd" style="margin-top:18px"><h2>Prazo encerrado</h2><p class="mt">O período de download terminou. Se precisar dos arquivos, fale comigo.</p></div>';
+    return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">' + (cert ? 'Marca registrada.' : 'Seus arquivos estão prontos.') + '</h2>' +
+      (en.arquivos.length ? en.arquivos.map(function (a) { return '<div class="ln"><span>' + esc(a.nome) + '</span><a class="lnk" href="' + esc(a.url) + '">Baixar</a></div>'; }).join('') : '<p class="mt">Os arquivos aparecem aqui em instantes.</p>') +
+      (en.pasta ? '<div style="height:12px"></div><a class="btn" target="_blank" rel="noopener" href="' + esc(en.pasta) + '">Abrir pasta completa</a>' : '') +
+      (en.ate ? '<div class="aviso" style="margin:14px 0 0"><span>Disponível até <b>' + U.data(en.ate) + '</b>. Guarde uma cópia: depois de 6 meses os arquivos saem do nosso servidor.</span></div>' : '') +
+      (en.vista ? '<p class="pq mt" style="margin-top:12px">Download confirmado. Obrigado!</p>' : '<div style="height:12px"></div><button class="btn sec" id="baixei">Já baixei tudo</button>') + '</div>';
+  }
+
+  function gruHtml(e) {
+    var g = docs('gru');
+    return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">' + (e === 'gru1' ? 'Taxa inicial do INPI' : 'Taxa final do INPI') + '</h2>' +
+      '<div class="aviso claro"><span><b>Este boleto é do INPI, não da agência.</b> É a taxa oficial do governo, emitida pela advogada responsável.</span></div>' +
+      (g.length ? g.map(function (a) { return '<a class="btn" style="margin-top:8px" target="_blank" rel="noopener" href="' + esc(a.url) + '">Abrir GRU · ' + esc(a.nome) + '</a>'; }).join('') : '<p class="mt">A GRU aparece aqui assim que for emitida.</p>') +
+      '<div style="height:14px"></div><label class="up"><input type="file" id="compGru" accept="image/*,application/pdf"><b>Enviar comprovante do INPI</b><span>Foto ou PDF</span></label></div>';
+  }
+
+  function procuracaoHtml() {
+    if (V.registro.procuracaoAssinada) return '<div class="card bd" style="margin-top:18px"><h2>Procuração recebida</h2><p class="mt">A advogada já foi avisada e segue com o protocolo no INPI.</p></div>';
+    var m = docs('procuracao_modelo')[0];
+    return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">Assine a procuração</h2>' +
+      '<p class="mt">Ela autoriza a advogada a representar a sua marca no INPI durante todo o processo. Sem imprimir, sem foto.</p>' +
+      '<ol class="passos"><li><span><b>Baixe a procuração.</b> <span class="mt">Seus dados já estão preenchidos.</span></span></li>' +
+      '<li><span><b>Assine digitalmente.</b> <span class="mt">Pela sua conta gov.br, de graça, no assinador do governo. Se preferir, também vale certificado digital (e-CNPJ ou e-CPF).</span></span></li>' +
+      '<li><span><b>Envie o arquivo assinado aqui.</b></span></li></ol>' +
+      (m ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(m.url) + '">1. Baixar procuração</a>' : '<p class="mt">A procuração aparece aqui assim que estiver pronta.</p>') +
+      '<div style="height:8px"></div><a class="btn sec" target="_blank" rel="noopener" href="https://assinador.iti.br/">2. Abrir o assinador gov.br</a>' +
+      '<div style="height:12px"></div><label class="up"><input type="file" id="procAss" accept="application/pdf"><b>3. Enviar procuração assinada</b><span>Arquivo PDF assinado</span></label></div>';
+  }
+
+  /* ---------- Ações ---------- */
+  function ligar(el) {
+    var on = function (id, fn) { var x = $('#' + id, el); if (x) x.onclick = fn; };
+    on('aprovar', function () {
+      if (!this.dataset.ok) { this.dataset.ok = '1'; this.textContent = 'Toque de novo para confirmar a aprovação'; return; }
+      this.disabled = true; enviar('aprovar').then(function (v) { V = v; U.toast('Proposta aprovada!'); tela(); }).catch(function (e) { U.toast(e.message); });
+    });
+    on('duvida', function () { $('#msg').focus(); $('#msg').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    on('go', function () {
+      var titular = V.projeto.etapa === 'titular', s = ATD.servico('registro');
+      var c = V.cliente, val = Object.assign({ whatsapp: c.whatsapp, email: c.email, razao: c.empresa }, c.dados || {});
+      U.formEtapas({ alvo: app, token: token, titulo: titular ? 'Registro de marca' : 'Ordem de serviço', valores: val, categoriaArquivo: 'dados',
+        secoes: [{ secao: titular ? 'Dados do titular' : 'Seus dados', ajuda: 'Preenchidos uma única vez. Servem para a ' + (titular ? 'procuração' : 'ordem de serviço') + '.', perguntas: titular ? s.titular : ATD.DADOS_OS }],
+        aoSalvar: function (v, final) { if (final) return enviar('dados', { dados: v }).then(function (r) { V = r; }); },
+        aoFim: function () { U.toast('Dados recebidos. Obrigado!'); tela(); }, aoVoltar: tela });
+    });
+    on('copPix', function () { var at = (V.pagamentos || []).filter(function (x) { return x.status !== 'confirmado'; })[0]; U.copiar(U.pix(V.pix, at.valor, 'WA' + token.slice(0, 8)), 'Código PIX copiado. Cole no app do seu banco.'); });
+    on('baixei', function () { enviar('download').then(function (v) { V = v; U.toast('Obrigado!'); tela(); }); });
+    on('verArq', function () { var el2 = $('#agora'); el2.innerHTML = entregaHtml(false); ligar(el2); });
+    var up = function (id, cat, extra, ok) {
+      var x = $('#' + id, el); if (!x) return;
+      x.onchange = function () {
+        if (!x.files.length) return; U.toast('Enviando…');
+        U.enviarArquivos(token, x.files, cat, extra).then(function () { U.toast(ok); return U.api('cliente.ver', { token: token }); }).then(function (v) { V = v; tela(); }).catch(function (e) { U.toast(e.message); });
+      };
+    };
+    var at = (V.pagamentos || []).filter(function (x) { return x.status !== 'confirmado'; })[0];
+    up('comp', 'comprovante', { pagamentoId: at && at.id }, 'Comprovante enviado. Já fui avisado.');
+    up('compGru', 'comprovante', {}, 'Comprovante enviado.');
+    up('procAss', 'procuracao', {}, 'Procuração enviada. A advogada foi avisada.');
+    $$('[data-brief]', el).forEach(function (b) {
+      b.onclick = function () {
+        var id = b.getAttribute('data-brief'), s = ATD.servico(id), r = V.respostas[id] || {};
+        var chave = 'atd-' + token + '-' + id, local = U.mem.get(chave) || {};
+        U.formEtapas({ alvo: app, token: token, titulo: s.nome, secoes: s.briefing, valores: Object.assign({}, r.dados || {}, local),
+          aoSalvar: function (v, final) {
+            U.mem.set(chave, v);
+            return enviar('briefing', { servico: id, dados: v, final: final }).then(function (nv) { V = nv; if (final) U.mem.set(chave, null); });
+          },
+          aoFim: function () { U.toast('Briefing enviado. Obrigado por cada detalhe!'); tela(); }, aoVoltar: tela });
+      };
+    });
+  }
+
+  carregar();
+})();
+</script>
+</body>
+</html>

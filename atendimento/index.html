@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Comece por aqui · Wilson Amorim</title>
+<meta name="description" content="Entenda como funciona o trabalho e peça seu orçamento em 2 minutos, pelo celular.">
+<meta property="og:title" content="Comece por aqui.">
+<meta property="og:description" content="Como funciona, serviços e orçamento em 2 minutos · Wilson Amorim | Comunicação Estratégica">
+<meta property="og:image" content="https://www.wilsonamorim.com.br/atendimento/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F5F2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="demo"></div>
+<main class="wrap" id="app">
+  <div id="topo"></div>
+  <section id="inicio">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px">
+      <img class="foto" src="https://static.wixstatic.com/media/34c291_5c7ca6bf472e4a508904ebb47acf3f8d~mv2.png" alt="Wilson Amorim">
+      <span class="pq mt">+27 anos em comunicação, marca e posicionamento. Sem intermediários: você fala direto comigo.</span>
+    </div>
+    <h1>Comece<br>por aqui.</h1>
+    <p class="mt">Organizo a comunicação da sua empresa e o posicionamento de quem a lidera. Primeiro a casa em ordem, depois o convite.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin:22px 0 8px">
+      <a class="btn" href="#orcamento" style="justify-content:space-between"><span style="text-align:left">Já sei o que quero<br><small style="font-weight:500;opacity:.7">Pedir orçamento em 2 minutos</small></span><span aria-hidden="true">→</span></a>
+      <a class="btn sec" href="#como" style="justify-content:space-between"><span style="text-align:left">Quero entender como funciona<br><small style="font-weight:500;color:var(--mt)">Processo, serviços e dúvidas</small></span><span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section id="como">
+    <span class="lbl">Como funciona</span>
+    <div class="card">
+      <ol class="passos">
+        <li><span><b>Orçamento.</b> <span class="mt">Você marca o que precisa e recebe a proposta pelo seu link.</span></span></li>
+        <li><span><b>Aprovação e ordem de serviço.</b> <span class="mt">Aprova com um toque e confirma seus dados uma única vez.</span></span></li>
+        <li><span><b>Pagamento.</b> <span class="mt">PIX com QR Code, direto no link.</span></span></li>
+        <li><span><b>Briefing.</b> <span class="mt">Perguntas práticas, pelo celular, que salvam a cada etapa.</span></span></li>
+        <li><span><b>Criação e apresentação.</b> <span class="mt">Apresento o projeto, se preferir por videochamada.</span></span></li>
+        <li><span><b>Entrega.</b> <span class="mt">Arquivos finais organizados para download.</span></span></li>
+      </ol>
+    </div>
+    <p class="pq mt">Você acompanha cada etapa pelo mesmo link, do primeiro contato à entrega.</p>
+  </section>
+
+  <section id="servicos">
+    <span class="lbl">Serviços</span>
+    <div id="lista"></div>
+  </section>
+
+  <section id="faq">
+    <span class="lbl">Dúvidas frequentes</span>
+    <div class="card">
+      <details class="mais"><summary>Quanto tempo leva?</summary><p class="pq mt" style="margin-top:8px">Depende do serviço. O prazo vem na proposta e começa a contar a partir do envio do briefing.</p></details>
+      <hr style="border:0;border-top:1px solid var(--ln);margin:12px 0">
+      <details class="mais"><summary>Como é o pagamento?</summary><p class="pq mt" style="margin-top:8px">Em geral, entrada para iniciar e saldo na entrega, por PIX. As condições estão na proposta.</p></details>
+      <hr style="border:0;border-top:1px solid var(--ln);margin:12px 0">
+      <details class="mais"><summary>Por quanto tempo meus arquivos ficam disponíveis?</summary><p class="pq mt" style="margin-top:8px">Por 6 meses após a entrega. Você recebe um lembrete antes do prazo. Recomendamos baixar e guardar uma cópia.</p></details>
+      <hr style="border:0;border-top:1px solid var(--ln);margin:12px 0">
+      <details class="mais"><summary>Registro de marca: cuidado com golpes</summary><p class="pq mt" style="margin-top:8px">Não pague boletos nem responda e-mails sobre o seu registro que não venham do seu link de atendimento. Todo o processo é tratado exclusivamente conosco.</p></details>
+    </div>
+  </section>
+
+  <section id="orcamento">
+    <span class="lbl">Orçamento</span>
+    <div id="orc"></div>
+  </section>
+</main>
+<a class="btn zap" id="falar" style="position:fixed;right:16px;bottom:16px;width:auto;min-height:48px;border-radius:999px;padding:12px 18px;z-index:4;box-shadow:0 10px 24px rgba(0,0,0,.18)" target="_blank" rel="noopener">Falar com o Wilson</a>
+
+<script src="config.js"></script>
+<script src="servicos.js"></script>
+<script src="app.js"></script>
+<script src="demo.js"></script>
+<script>
+(function () {
+  var U = ATDUI, $ = U.$, $$ = U.$$, esc = U.esc;
+  $('#topo').innerHTML = U.topo('Atendimento');
+  if (!window.ATD_API) $('#demo').innerHTML = '<div class="demo">Modo demonstração: nada é enviado de verdade.</div>';
+  $('#falar').href = U.zap('Olá, Wilson! Vim pelo site e gostaria de conversar.');
+
+  var pre = (new URLSearchParams(location.search).get('s') || '').split(',');
+  $('#lista').innerHTML = ATD.SERVICOS.map(function (s) {
+    return '<div class="card" id="s-' + s.id + '"><h3>' + esc(s.nome) + '</h3><p class="pq mt" style="margin:0">' + esc(s.resumo) + '</p>' +
+      '<details class="mais"><summary>O que está incluído</summary><ul>' + s.inclui.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      (s.info ? '<p class="pq" style="margin:10px 0 0">' + esc(s.info) + '</p>' : '') + '</details>' +
+      '<button class="lnk" data-pedir="' + s.id + '">Pedir orçamento →</button></div>';
+  }).join('');
+  $$('[data-pedir]').forEach(function (b) { b.onclick = function () { estado.servicos = [b.getAttribute('data-pedir')]; passo = 0; render(); $('#orcamento').scrollIntoView({ behavior: 'smooth' }); }; });
+
+  var estado = { servicos: pre.filter(function (x) { return ATD.servico(x); }) }, passo = 0;
+
+  function render() {
+    var el = $('#orc');
+    if (passo === 0) {
+      el.innerHTML = '<h2>Do que você precisa?</h2><p class="mt">Pode marcar mais de um.</p>' +
+        ATD.SERVICOS.map(function (s) {
+          return '<label class="sv"><input type="checkbox" value="' + s.id + '"' + (estado.servicos.indexOf(s.id) >= 0 ? ' checked' : '') + '>' +
+            '<div class="h"><b>' + esc(s.nome) + '</b><span class="ck" aria-hidden="true">✓</span></div><p>' + esc(s.resumo) + '</p></label>';
+        }).join('') +
+        '<label class="sv"><input type="checkbox" value="nao-sei"' + (estado.servicos.indexOf('nao-sei') >= 0 ? ' checked' : '') + '><div class="h"><b>Ainda não sei, quero uma orientação</b><span class="ck" aria-hidden="true">✓</span></div><p>Conte o cenário e eu indico o melhor caminho.</p></label>' +
+        '<p class="erro" id="oerro"></p><button class="btn" id="oseg">Continuar</button>';
+      $('#oseg').onclick = function () {
+        estado.servicos = $$('#orc input:checked').map(function (x) { return x.value; });
+        if (!estado.servicos.length) { $('#oerro').textContent = 'Escolha pelo menos uma opção.'; return; }
+        passo = 1; render(); $('#orcamento').scrollIntoView({ behavior: 'smooth' });
+      };
+    } else if (passo === 1) {
+      var temMarca = estado.servicos.some(function (s) { return s === 'marca'; });
+      var invest = ['R$ 2 mil a R$ 5 mil', 'R$ 5 mil a R$ 10 mil', 'R$ 10 mil a R$ 30 mil', 'R$ 30 mil a R$ 50 mil', 'Acima de R$ 50 mil', 'Prefiro conversar'];
+      el.innerHTML = '<button class="lnk" id="ovolta">← Voltar</button><h2>Conte um pouco mais</h2><p class="mt">Respostas curtas já ajudam muito.</p>' +
+        '<div class="q"><h3>Segmento</h3><input class="campo" name="segmento" placeholder="Qual a área de atuação?" value="' + esc(estado.segmento || '') + '"></div>' +
+        '<div class="q"><h3>Número de colaboradores</h3><input class="campo" name="colab" inputmode="numeric" placeholder="Ex.: 25" value="' + esc(estado.colab || '') + '"></div>' +
+        '<div class="q"><h3>Estimativa de investimento <i style="color:var(--ac);font-style:normal">*</i></h3><div class="ops">' + invest.map(function (o) { return '<label class="op"><input type="radio" name="invest" value="' + esc(o) + '"' + (estado.invest === o ? ' checked' : '') + '><span>' + esc(o) + '</span></label>'; }).join('') + '</div></div>' +
+        (temMarca ? '<div class="q"><h3>Peças que fazem sentido para você</h3>' + ATD.PECAS.map(function (gr) {
+          return '<div class="grp">' + esc(gr.g) + '</div><div class="ops">' + gr.op.map(function (o) { return '<label class="op"><input type="checkbox" name="pecas" value="' + esc(o) + '"' + ((estado.pecas || []).indexOf(o) >= 0 ? ' checked' : '') + '><span>' + esc(o) + '</span></label>'; }).join('') + '</div>';
+        }).join('') + '</div>' : '') +
+        '<div class="q"><h3>Algo mais que devo saber?</h3><textarea class="campo" name="mais" placeholder="Prazo desejado, objetivo, referências…">' + esc(estado.mais || '') + '</textarea></div>' +
+        '<p class="erro" id="oerro"></p><button class="btn" id="oseg">Continuar</button>';
+      $('#ovolta').onclick = function () { passo = 0; render(); };
+      $('#oseg').onclick = function () {
+        estado.segmento = $('[name=segmento]').value.trim(); estado.colab = $('[name=colab]').value.trim(); estado.mais = $('[name=mais]').value.trim();
+        var iv = $('[name=invest]:checked'); estado.invest = iv ? iv.value : '';
+        estado.pecas = $$('[name=pecas]:checked').map(function (x) { return x.value; });
+        if (!estado.invest) { $('#oerro').textContent = 'Escolha uma faixa de investimento (ou "Prefiro conversar").'; return; }
+        passo = 2; render(); $('#orcamento').scrollIntoView({ behavior: 'smooth' });
+      };
+    } else if (passo === 2) {
+      el.innerHTML = '<button class="lnk" id="ovolta">← Voltar</button><h2>Seus dados</h2><p class="mt">Para enviar a proposta e criar o seu link de acompanhamento.</p>' +
+        '<div class="q" style="display:flex;flex-direction:column;gap:10px">' +
+        '<input class="campo" name="nome" placeholder="Seu nome" autocomplete="name" value="' + esc(estado.nome || '') + '">' +
+        '<input class="campo" name="empresa" placeholder="Empresa (se houver)" autocomplete="organization" value="' + esc(estado.empresa || '') + '">' +
+        '<input class="campo" name="whatsapp" type="tel" placeholder="WhatsApp com DDD" autocomplete="tel" value="' + esc(estado.whatsapp || '') + '">' +
+        '<input class="campo" name="email" type="email" placeholder="E-mail" autocomplete="email" value="' + esc(estado.email || '') + '">' +
+        '<input class="campo" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">' +
+        '</div><p class="erro" id="oerro"></p><button class="btn" id="oseg">Enviar pedido de orçamento</button>' +
+        '<p class="pq mt" style="text-align:center;margin-top:10px">Seus dados são usados só para o seu atendimento.</p>';
+      $('#ovolta').onclick = function () { passo = 1; render(); };
+      $('#oseg').onclick = enviar;
+    } else {
+      var s = estado.servicos.map(function (id) { var x = ATD.servico(id); return x ? x.nome : 'Orientação'; }).join(', ');
+      var msg = 'Olá, Wilson! Enviei meu pedido de orçamento (' + s + ').' + (estado.empresa ? ' Empresa: ' + estado.empresa + '.' : '') + '\nMeu link: ' + estado.link;
+      el.innerHTML = '<div class="ok-tela"><div class="ic">✓</div><h2>Pedido recebido.</h2><p class="mt">Sua proposta personalizada chega pelo seu link. Salve-o: é por ele que você acompanha tudo, do orçamento à entrega.</p></div>' +
+        '<a class="btn" href="' + U.esc(estado.link) + '">Abrir meu link de atendimento</a><div style="height:10px"></div>' +
+        '<a class="btn zap" href="' + U.zap(msg) + '" target="_blank" rel="noopener">Avisar o Wilson no WhatsApp</a>';
+    }
+  }
+
+  function enviar() {
+    estado.nome = $('[name=nome]').value.trim(); estado.empresa = $('[name=empresa]').value.trim();
+    estado.whatsapp = $('[name=whatsapp]').value.trim(); estado.email = $('[name=email]').value.trim();
+    if (!estado.nome || estado.whatsapp.replace(/\D/g, '').length < 10) { $('#oerro').textContent = 'Informe seu nome e WhatsApp com DDD.'; return; }
+    var b = $('#oseg'); b.disabled = true; b.textContent = 'Enviando…';
+    var resp = [['Segmento', estado.segmento], ['Colaboradores', estado.colab], ['Investimento', estado.invest], ['Peças', (estado.pecas || []).join(', ')], ['Mais', estado.mais]]
+      .filter(function (r) { return r[1]; });
+    U.api('orcamento', { nome: estado.nome, empresa: estado.empresa, whatsapp: estado.whatsapp, email: estado.email, site: $('[name=site]').value,
+      servicos: estado.servicos.filter(function (x) { return x !== 'nao-sei'; }).concat(estado.servicos.indexOf('nao-sei') >= 0 ? ['diagnostico'] : []).filter(function (v, i, a) { return a.indexOf(v) === i; }),
+      respostas: resp, pecas: estado.pecas })
+      .then(function (r) {
+        estado.link = r.link || ('cliente/?c=' + r.token);
+        if (!window.ATD_API) estado.link = 'cliente/index.html?c=' + r.token;
+        passo = 3; render(); $('#orcamento').scrollIntoView({ behavior: 'smooth' });
+      })
+      .catch(function (e) { $('#oerro').textContent = e.message + ' Se preferir, fale pelo WhatsApp.'; b.disabled = false; b.textContent = 'Enviar pedido de orçamento'; });
+  }
+
+  render();
+  if (estado.servicos.length) setTimeout(function () { $('#orcamento').scrollIntoView(); }, 50);
+})();
+</script>
+</body>
+</html>
