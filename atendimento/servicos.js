@@ -410,7 +410,7 @@
         { id: 'email', t: 'E-mail', tipo: 'texto', req: true },
         { id: 'proprietario', t: 'Nome do proprietário / representante legal', tipo: 'texto', req: true },
         { id: 'cpf', t: 'CPF do proprietário', tipo: 'texto', req: true },
-        { id: 'estado_civil', t: 'Estado civil e profissão do proprietário', a: 'Usado na qualificação da procuração.', tipo: 'texto' }
+        { id: 'estado_civil', t: 'Nacionalidade, estado civil, profissão e RG do proprietário', a: 'Ex.: brasileiro, casado, empresário, RG 12.345.678-9. Vai na procuração.', tipo: 'texto' }
       ]
     }
   ];
