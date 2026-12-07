@@ -152,16 +152,10 @@
   }
 
   function procuracaoHtml() {
-    if (V.registro.procuracaoAssinada) return '<div class="card bd" style="margin-top:18px"><h2>Procuração recebida</h2><p class="mt">A advogada já foi avisada e segue com o protocolo no INPI.</p></div>';
     var m = docs('procuracao_modelo')[0];
-    return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">Assine a procuração</h2>' +
-      '<p class="mt">Ela autoriza a advogada a representar a sua marca no INPI durante todo o processo. Sem imprimir, sem foto.</p>' +
-      '<ol class="passos"><li><span><b>Baixe a procuração.</b> <span class="mt">Seus dados já estão preenchidos.</span></span></li>' +
-      '<li><span><b>Assine digitalmente.</b> <span class="mt">Pela sua conta gov.br, de graça, no assinador do governo. Se preferir, também vale certificado digital (e-CNPJ ou e-CPF).</span></span></li>' +
-      '<li><span><b>Envie o arquivo assinado aqui.</b></span></li></ol>' +
-      (m ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(m.url) + '">1. Baixar procuração</a>' : '<p class="mt">A procuração aparece aqui assim que estiver pronta.</p>') +
-      '<div style="height:8px"></div><a class="btn sec" target="_blank" rel="noopener" href="https://assinador.iti.br/">2. Abrir o assinador gov.br</a>' +
-      '<div style="height:12px"></div><label class="up"><input type="file" id="procAss" accept="application/pdf"><b>3. Enviar procuração assinada</b><span>Arquivo PDF assinado</span></label></div>';
+    return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">Procuração</h2>' +
+      '<p class="mt">Ela autoriza a advogada a representar a sua marca no INPI. Enviamos a procuração pelo WhatsApp, já com os seus dados. É só assinar e devolver por lá.</p>' +
+      (m ? '<a class="btn sec" target="_blank" rel="noopener" href="' + esc(m.url) + '">Ver procuração</a>' : '') + '</div>';
   }
 
   /* ---------- Ações ---------- */
@@ -193,7 +187,6 @@
     var at = (V.pagamentos || []).filter(function (x) { return x.status !== 'confirmado'; })[0];
     up('comp', 'comprovante', { pagamentoId: at && at.id }, 'Comprovante enviado. Já fui avisado.');
     up('compGru', 'comprovante', {}, 'Comprovante enviado.');
-    up('procAss', 'procuracao', {}, 'Procuração enviada. A advogada foi avisada.');
     $$('[data-brief]', el).forEach(function (b) {
       b.onclick = function () {
         var id = b.getAttribute('data-brief'), s = ATD.servico(id), r = V.respostas[id] || {};
