@@ -149,6 +149,7 @@
         }
         else if (s2 === 'registro') P.registro = Object.assign(P.registro || {}, o.campos);
         else if (s2 === 'arquivo') { var ar2 = { id: id(), quando: hoje(), projetoId: P.id, origem: adv ? 'advogada' : 'wilson', categoria: o.categoria, nome: o.nome, url: PDF }; d.arquivos.push(ar2); r = ar2; }
+        else if (s2 === 'pdf') { var ar5 = { id: id(), quando: hoje(), projetoId: P.id, origem: 'wilson', categoria: o.categoria || 'outros', nome: (o.nome || 'Documento') + '.pdf', url: PDF }; d.arquivos.push(ar5); r = ar5; }
         else if (s2 === 'os') { var ar4 = { id: id(), quando: hoje(), projetoId: P.id, origem: 'wilson', categoria: 'os', nome: 'Ordem de Serviço.pdf', url: PDF }; d.arquivos.push(ar4); r = ar4; }
         else if (s2 === 'procuracao') { var ar3 = { id: id(), quando: hoje(), projetoId: P.id, origem: 'wilson', categoria: 'procuracao_modelo', nome: 'Procuração.pdf', url: PDF }; d.arquivos.push(ar3); r = ar3; }
         else if (s2 === 'cliente') { var c3 = acha(d.clientes, o.clienteId); ['nome', 'empresa', 'whatsapp', 'email', 'obs'].forEach(function (k) { if (o[k] !== undefined) c3[k] = o[k]; }); }
