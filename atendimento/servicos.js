@@ -9,8 +9,8 @@
   var ETAPAS = {
     orcamento:     { nome: 'Orçamento', cliente: 'Recebemos o seu pedido. Sua proposta está sendo preparada.', acao: null,
                      zap: 'Olá, {nome}! Recebi o seu pedido de orçamento. Vou preparar a sua proposta e te aviso por aqui. Acompanhe tudo neste link: {link}' },
-    proposta:      { nome: 'Proposta', cliente: 'Sua proposta está pronta. Confira e aprove para começarmos.', acao: 'Ver e aprovar proposta',
-                     zap: 'Olá, {nome}! Sua proposta está pronta. É só abrir, conferir e aprovar por aqui: {link}' },
+    proposta:      { nome: 'Orçamento', cliente: 'Seu orçamento está pronto. Confira e aprove para começarmos.', acao: 'Ver e aprovar orçamento',
+                     zap: 'Olá, {nome}! Seu orçamento está pronto. É só abrir, conferir e aprovar por aqui: {link}' },
     os:            { nome: 'Ordem de serviço', cliente: 'Proposta aprovada. Agora confirme os dados para a ordem de serviço.', acao: 'Preencher dados',
                      zap: 'Proposta aprovada, {nome}! O primeiro passo é a ordem de serviço. Confirme seus dados aqui (leva 2 minutos): {link}' },
     pagamento:     { nome: 'Pagamento', cliente: 'Dados recebidos. Falta o pagamento da entrada para iniciarmos.', acao: 'Ver pagamento',
@@ -46,7 +46,7 @@
   };
 
   var FLUXO = ['orcamento', 'proposta', 'os', 'pagamento', 'briefing', 'producao', 'apresentacao', 'entrega', 'finalizado'];
-  var FLUXO_REGISTRO = ['viabilidade', 'pagamento', 'titular', 'gru1', 'procuracao', 'protocolo', 'acompanhamento', 'gru2', 'certificado'];
+  var FLUXO_REGISTRO = ['proposta', 'os', 'pagamento', 'viabilidade', 'gru1', 'procuracao', 'protocolo', 'acompanhamento', 'gru2', 'certificado'];
 
   /* ---------- Blocos reaproveitados ---------- */
   var ESTILO = ['Moderno', 'Minimalista', 'Clássico', 'Elegante / premium', 'Tecnológico', 'Acolhedor / humano', 'Ousado / impactante', 'Artesanal', 'Ainda não sei'];

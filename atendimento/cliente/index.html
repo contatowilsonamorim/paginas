@@ -73,9 +73,11 @@
     var e = V.projeto.etapa, E = ATD.ETAPAS[e] || {}, h = '';
     var bloco = function (titulo, texto, extra) { return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">' + titulo + '</h2>' + (texto ? '<p class="mt">' + texto + '</p>' : '') + (extra || '') + '</div>'; };
 
-    if (e === 'orcamento') h = bloco('Proposta em preparação', 'Recebi o seu pedido. A proposta personalizada aparece aqui e eu te aviso no WhatsApp.');
-    else if (e === 'proposta') h = V.proposta ? propostaHtml() : bloco('Proposta em preparação', 'Ela aparece aqui assim que estiver pronta.');
-    else if (e === 'os') h = bloco('Ordem de serviço', 'Proposta aprovada. Confirme seus dados uma única vez: eles servem para a ordem de serviço e para todo o projeto.', '<button class="btn" id="go">Preencher dados (2 min)</button>');
+    if (e === 'orcamento') h = bloco('Orçamento em preparação', 'Recebi o seu pedido. O orçamento personalizado aparece aqui e eu te aviso no WhatsApp.');
+    else if (e === 'proposta') h = V.proposta ? propostaHtml() : bloco('Orçamento em preparação', 'Ele aparece aqui assim que estiver pronto.');
+    else if (e === 'os') { var osd = docs('os').slice(-1)[0];
+      h = bloco('Ordem de serviço', registro() ? 'Orçamento aprovado. Confira a ordem de serviço e preencha os dados do titular da marca: eles servem para a ordem de serviço e para a procuração. Você preenche só uma vez.' : 'Proposta aprovada. Confirme seus dados uma única vez: eles servem para a ordem de serviço e para todo o projeto.',
+        (osd ? '<a class="btn sec" target="_blank" rel="noopener" href="' + esc(osd.url) + '">Ver ordem de serviço</a><div style="height:8px"></div>' : '') + '<button class="btn" id="go">Preencher dados (2 min)</button>'); }
     else if (e === 'titular') h = bloco('Dados do titular', 'Com eles a advogada prepara a procuração. Você preenche só uma vez.', '<button class="btn" id="go">Preencher dados</button>');
     else if (e === 'pagamento') h = pagamentoHtml();
     else if (e === 'briefing') h = briefingHtml();
@@ -96,7 +98,7 @@
 
   function propostaHtml() {
     var pr = V.proposta, itens = pr.itens || [];
-    return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">Sua proposta</h2>' +
+    return '<div class="card bd" style="margin-top:18px"><span class="tag ac">Agora</span><h2 style="margin-top:10px">Seu orçamento</h2>' +
       (pr.intro ? '<p class="mt">' + esc(pr.intro) + '</p>' : '') +
       itens.map(function (it) { return '<div class="ln"><span>' + esc(it.desc) + '</span>' + (it.valor ? '<b>' + brl(it.valor) + '</b>' : '') + '</div>'; }).join('') +
       '<div style="margin:16px 0 4px" class="pq mt">Investimento</div><div class="tot">' + brl(pr.total) + '</div>' +
@@ -104,7 +106,7 @@
       (pr.prazo ? '<div class="ln"><span class="mt">Prazo</span><b>' + esc(pr.prazo) + '</b></div>' : '') +
       (pr.validade ? '<div class="ln"><span class="mt">Válida até</span><b>' + U.data(pr.validade) + '</b></div>' : '') +
       (pr.obs ? '<p class="pq mt" style="margin-top:10px">' + esc(pr.obs) + '</p>' : '') + docsHtml('proposta') +
-      '<div style="height:14px"></div><button class="btn" id="aprovar">Aprovar proposta</button><div style="height:8px"></div><button class="btn lev" id="duvida">Tenho uma dúvida</button></div>';
+      '<div style="height:14px"></div><button class="btn" id="aprovar">Aprovar orçamento</button><div style="height:8px"></div><button class="btn lev" id="duvida">Tenho uma dúvida</button></div>';
   }
 
   function pagamentoHtml() {
@@ -163,11 +165,11 @@
     var on = function (id, fn) { var x = $('#' + id, el); if (x) x.onclick = fn; };
     on('aprovar', function () {
       if (!this.dataset.ok) { this.dataset.ok = '1'; this.textContent = 'Toque de novo para confirmar a aprovação'; return; }
-      this.disabled = true; enviar('aprovar').then(function (v) { V = v; U.toast('Proposta aprovada!'); tela(); }).catch(function (e) { U.toast(e.message); });
+      this.disabled = true; enviar('aprovar').then(function (v) { V = v; U.toast('Orçamento aprovado!'); tela(); }).catch(function (e) { U.toast(e.message); });
     });
     on('duvida', function () { $('#msg').focus(); $('#msg').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     on('go', function () {
-      var titular = V.projeto.etapa === 'titular', s = ATD.servico('registro');
+      var titular = V.projeto.etapa === 'titular' || (V.projeto.etapa === 'os' && registro()), s = ATD.servico('registro');
       var c = V.cliente, val = Object.assign({ whatsapp: c.whatsapp, email: c.email, razao: c.empresa }, c.dados || {});
       U.formEtapas({ alvo: app, token: token, titulo: titular ? 'Registro de marca' : 'Ordem de serviço', valores: val, categoriaArquivo: 'dados',
         secoes: [{ secao: titular ? 'Dados do titular' : 'Seus dados', ajuda: 'Preenchidos uma única vez. Servem para a ' + (titular ? 'procuração' : 'ordem de serviço') + '.', perguntas: titular ? s.titular : ATD.DADOS_OS }],

@@ -8,7 +8,7 @@
   function hoje(d) { var x = new Date(); x.setDate(x.getDate() + (d || 0)); return x.toISOString(); }
   function horas(h) { return new Date(Date.now() - h * 3600000).toISOString(); }
   var F = ['orcamento', 'proposta', 'os', 'pagamento', 'briefing', 'producao', 'apresentacao', 'entrega', 'finalizado'];
-  var FR = ['viabilidade', 'pagamento', 'titular', 'gru1', 'procuracao', 'protocolo', 'acompanhamento', 'gru2', 'certificado'];
+  var FR = ['proposta', 'os', 'pagamento', 'viabilidade', 'gru1', 'procuracao', 'protocolo', 'acompanhamento', 'gru2', 'certificado'];
   var PDF = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
 
   function semente() {
