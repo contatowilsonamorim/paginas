@@ -46,17 +46,17 @@ nav .btn{min-height:44px;padding:0 18px;font-size:13px}
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 60px;overflow:hidden}
 #rede{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 40%,rgba(242,107,29,.16),transparent 70%),radial-gradient(40% 40% at 20% 80%,rgba(255,138,61,.10),transparent 70%)}
-.hero .w{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(40px,6.4vw,82px);margin:20px 0 22px}
+.hero .w{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(32px,4.4vw,58px);margin:20px 0 22px}
 .hero .sub{font-size:19px;margin-bottom:34px}
 .ctas{display:flex;flex-wrap:wrap;gap:14px}
 .foto{position:relative;justify-self:center}
-.foto img{position:relative;width:min(440px,100%);height:auto;object-fit:contain;filter:grayscale(.15) contrast(1.05);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.foto img{position:relative;width:min(640px,100%);height:auto;object-fit:contain;filter:grayscale(.15) contrast(1.05);mask-image:linear-gradient(180deg,#000 70%,transparent)}
 .foto:before{content:"";position:absolute;inset:12% 6% 0;border-radius:50%;background:radial-gradient(circle,rgba(242,107,29,.35),transparent 65%);filter:blur(30px);animation:pulsa 6s ease-in-out infinite}
 @keyframes pulsa{50%{transform:scale(1.08);opacity:.7}}
-.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #262a32;border-radius:12px;background:rgba(15,17,20,.75);backdrop-filter:blur(10px);font-size:12px;font-weight:600;animation:flut 7s ease-in-out infinite}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
-.chip.a{left:-6%;top:22%}.chip.b{right:-4%;top:52%;animation-delay:-3s}.chip.b i{background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.chip{position:absolute;display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #262a32;border-radius:9px;font-size:10px!important;background:rgba(15,17,20,.75);backdrop-filter:blur(10px);font-size:12px;font-weight:600;animation:flut 7s ease-in-out infinite}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.chip.a{left:0;top:72%}.chip.b{right:0;top:84%;animation-delay:-3s}.chip.b i{background:var(--ac);box-shadow:0 0 12px var(--ac)}
 @keyframes flut{50%{transform:translateY(-10px)}}
 /* prova */
 .prova{border-block:1px solid var(--line);background:var(--bg2)}
@@ -119,7 +119,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a:hover
 .rv.in{opacity:1;transform:none}
 @media(max-width:960px){
  nav ul{display:none}
- .hero .w{grid-template-columns:1fr}.foto{order:-1}.foto img{width:min(300px,80vw);height:auto}
+ .hero .w{grid-template-columns:1fr}.foto{order:-1}.foto img{width:min(420px,92vw);height:auto}
  .chip.a{left:0}.chip.b{right:0}
  .dores,.doc,.sols{grid-template-columns:1fr}.cases{grid-template-columns:repeat(2,1fr)}.pq{grid-template-columns:1fr 1fr}
  .prova .w{grid-template-columns:1fr 1fr}.prova div div:nth-child(3){border-left:0}.prova div div{border-top:1px solid var(--line)}
