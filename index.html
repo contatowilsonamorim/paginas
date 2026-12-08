@@ -56,7 +56,7 @@ nav .btn{min-height:44px;padding:0 18px;font-size:13px}
 @keyframes pulsa{50%{transform:scale(1.08);opacity:.7}}
 .chip{position:absolute;display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #262a32;border-radius:9px;font-size:10px!important;background:rgba(15,17,20,.75);backdrop-filter:blur(10px);font-size:12px;font-weight:600;animation:flut 7s ease-in-out infinite}
 .chip i{width:6px;height:6px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
-.chip.a{left:0;top:72%}.chip.b{right:0;top:84%;animation-delay:-3s}.chip.b i{background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.chip.a{right:66%;top:43%;white-space:nowrap}.chip.b{left:58%;top:45%;white-space:nowrap;animation-delay:-3s}.chip.b i{background:var(--ac);box-shadow:0 0 12px var(--ac)}
 @keyframes flut{50%{transform:translateY(-10px)}}
 /* prova */
 .prova{border-block:1px solid var(--line);background:var(--bg2)}
@@ -120,7 +120,6 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a:hover
 @media(max-width:960px){
  nav ul{display:none}
  .hero .w{grid-template-columns:1fr}.foto{order:-1}.foto img{width:min(420px,92vw);height:auto}
- .chip.a{left:0}.chip.b{right:0}
  .dores,.doc,.sols{grid-template-columns:1fr}.cases{grid-template-columns:repeat(2,1fr)}.pq{grid-template-columns:1fr 1fr}
  .prova .w{grid-template-columns:1fr 1fr}.prova div div:nth-child(3){border-left:0}.prova div div{border-top:1px solid var(--line)}
  footer .w{grid-template-columns:1fr}
