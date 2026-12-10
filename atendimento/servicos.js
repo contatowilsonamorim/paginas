@@ -169,29 +169,29 @@
       etapas: FLUXO,
       info: 'Um bom nome é curto, fácil de falar e escrever, sem conotação negativa, adequado ao mercado e possível de registrar. Depois de escolhido, você pode seguir direto para a pesquisa de viabilidade e o registro.',
       briefing: [
-        { secao: 'O que vamos nomear', perguntas: [
-          { id: 'tipo', t: 'O nome é para', tipo: 'radio', req: true, op: ['Empresa', 'Produto', 'Serviço', 'Evento', 'Projeto ou programa', 'Outro'] },
-          { id: 'oque', t: 'O que é e o que oferece?', tipo: 'area', req: true },
-          { id: 'setor', t: 'Setor de atuação', tipo: 'texto', ph: 'Ex.: alimentação, moda, saúde, tecnologia' },
-          { id: 'canal', t: 'Onde vai vender ou acontecer?', tipo: 'radio', op: ['Presencial', 'Online', 'Os dois'] },
-          { id: 'alcance', t: 'Alcance', tipo: 'radio', op: ['Local', 'Nacional', 'Pode ir para fora do Brasil'] }
+        { secao: 'O negócio', ajuda: 'Leva cerca de 8 minutos. Não existe resposta certa: escreva do seu jeito. Quanto mais sincero, melhor o resultado. Um bom nome é curto e simples, fácil de lembrar, adequado ao mercado, alinhado aos valores da empresa e disponível para registro de marca e domínio.', perguntas: [
+          { id: 'setor', t: 'Setor de atuação', tipo: 'radio', req: true, op: ['Alimentação', 'Moda e beleza', 'Saúde e bem-estar', 'Casa, móveis e decoração', 'Imobiliário e construção', 'Tecnologia', 'Educação', 'Indústria e agronegócio', 'Serviços profissionais', 'Outro'] },
+          { id: 'oque', t: 'O que a empresa vai oferecer?', a: 'Principais produtos ou serviços.', tipo: 'area', req: true, ph: 'Ex.: cafeteria com grãos especiais, cafés gelados e venda de café em grão.' },
+          { id: 'publico', t: 'Para quem?', a: 'Descreva o seu cliente ideal.', tipo: 'area', req: true, ph: 'Ex.: profissionais de 25 a 45 anos que trabalham no centro e valorizam um café de qualidade.' },
+          { id: 'canal', t: 'Canal de venda', tipo: 'radio', req: true, op: ['Presencial', 'Online', 'Presencial e online'] },
+          { id: 'alcance', t: 'Onde a empresa vai atuar?', a: 'Isso define se o nome precisa funcionar em outros idiomas.', tipo: 'radio', req: true, op: ['Na minha cidade ou região', 'Em todo o Brasil', 'No Brasil e no exterior'] },
+          { id: 'diferenciais', t: 'Quais são os diferenciais da empresa?', a: 'O que faz o cliente escolher você e não o concorrente.', tipo: 'area', req: true, ph: 'Ex.: entrega em 2 horas, atendimento personalizado, produção artesanal.' },
+          { id: 'concorrentes', t: 'Quem são os principais concorrentes?', a: 'Nome, Instagram ou site.', tipo: 'area', ph: 'Ex.: Café Central, @cafedobairro' }
         ] },
-        { secao: 'Estilo de nome', ajuda: 'Marque os estilos que mais te agradam. Os exemplos ajudam a entender.', perguntas: [
-          { id: 'estilos', t: 'Tipos de nome que você gosta', tipo: 'check', op: [
-            'Composto (Peixe Urbano, Casas Bahia)', 'Frase ou expressão (Do Bem, China in Box)', 'Mistura de palavras (Brastemp, Nescau)',
-            'Estrangeiro (Cielo, Lupo)', 'Palavra real (Extra, Alpino)', 'Palavra modificada (Kibon, Tok&Stok)', 'Nome próprio ou sobrenome (Gerdau, Dudalina)',
-            'Sigla (TAM, CBN)', 'Com número (3 Corações, 7UP)', 'Inventado (Kodak, Skol)', 'Sem preferência'] },
-          { id: 'gosta', t: 'Nomes do seu ramo (ou de outros) que você admira', tipo: 'area' },
-          { id: 'nao_quer', t: 'O que você NÃO quer no nome?', tipo: 'area' },
-          { id: 'familia', t: 'Pode usar sobrenome ou algo ligado à família?', tipo: 'radio', op: ['Sim, gostaria', 'Pode, se fizer sentido', 'Prefiro que não'] }
+        { secao: 'O nome', perguntas: [
+          { id: 'estilos', t: 'Quais estilos de nome agradam mais a você?', a: 'Marque quantos quiser. Os exemplos ajudam a entender cada tipo.', tipo: 'check', req: true, op: ['Nome composto — Peixe Urbano, Coca-Cola, Casas Bahia', 'Frase ou expressão — China in Box, Do Bem, Café do Ponto', 'Mistura de palavras — Brastemp, Nescau, LocaWeb', 'Palavra estrangeira — Cielo, Itaú, Lupo', 'Palavra real — Devassa, Alpino, Extra', 'Palavra modificada — Kibon, Tok&Stok', "Nome próprio — McDonald's, Gerdau, Dudalina", 'Sigla ou acrônimo — TAM, CBN, AM/PM', 'Numeral — 7UP, 3 Corações', 'Palavra com afixo — Suquita, Imaginarium', 'Inventado ou de origem obscura — Kodak, Skol, Zoomp', 'Não tenho preferência'] },
+          { id: 'soar', t: 'Como a marca deve soar?', a: 'Escolha até 3.', tipo: 'check', req: true, op: ['Sofisticada', 'Acessível', 'Moderna', 'Tradicional', 'Acolhedora', 'Divertida', 'Séria', 'Ousada', 'Tecnológica', 'Natural'] },
+          { id: 'idioma', t: 'Idioma do nome', tipo: 'radio', req: true, op: ['Português', 'Inglês', 'Outro idioma', 'Indiferente'] },
+          { id: 'gosta', t: 'Há nomes de empresas que você admira?', a: 'Do seu ramo ou de outros. Se puder, diga o que gosta em cada um.', tipo: 'area', ph: 'Ex.: Nubank, pela simplicidade e pelo tom moderno.' },
+          { id: 'nao_quer', t: 'O que você não quer no nome?', tipo: 'area', ph: 'Ex.: nomes longos, letras K ou Y, algo parecido com o concorrente.' },
+          { id: 'familia', t: 'Gostaria de um nome ligado à família ou à tradição?', tipo: 'radio', req: true, op: ['Sim', 'Não', 'Talvez'] },
+          { id: 'familia_refs', t: 'Se sim ou talvez, quais referências?', tipo: 'area', ph: 'Sobrenomes, nomes de pessoas, cidades ou histórias da família.' },
+          { id: 'ja_pensou', t: 'Já pensou em algum nome?', a: 'Mesmo que não esteja convencido. Ajuda a entender o caminho.', tipo: 'area' }
         ] },
-        { secao: 'Essência', perguntas: [
-          { id: 'concorrentes', t: 'Principais concorrentes', tipo: 'area' },
-          { id: 'diferenciais', t: 'O que faz vocês serem escolhidos?', tipo: 'area', req: true },
-          { id: 'proposito', t: 'Propósito: o que vocês oferecem ao mundo além do produto?', a: 'Propósito é a soma de paixão, habilidade, demanda e indignação.', tipo: 'area' },
-          { id: 'sentir', t: 'Que sensação o nome deve causar?', tipo: 'texto', ph: 'Ex.: confiança, alegria, sofisticação' }
-        ] },
-        refs()
+        { secao: 'Construindo um propósito', ajuda: 'Propósito se descobre, se define e se cumpre. Ele é a soma de quatro forças, o PHDI: Paixão (o que você ama fazer), Habilidade (o que você faz bem), Demanda (o que as pessoas precisam) e Indignação (o que você quer mudar). Propósito é uma causa maior do que você, atende necessidades reais e precisa ser verdadeiro.', perguntas: [
+          { id: 'proposito', t: 'O que a sua empresa pode oferecer ao mundo?', tipo: 'area', req: true, ph: 'Ex.: dar às famílias acesso a móveis bonitos e duráveis, sem pagar caro.' },
+          { id: 'obs', t: 'Observações adicionais', a: 'Alguma outra informação relevante?', tipo: 'area' }
+        ] }
       ]
     },
     {
