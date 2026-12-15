@@ -115,6 +115,18 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a:hover
 .zap{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.6);transition:transform .25s}
 .zap:hover{transform:scale(1.08)}.zap svg{width:30px;height:30px;fill:#fff}
 /* revelar */
+/* ebooks */
+.ebk{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding:56px;border:1px solid var(--line);border-radius:24px;background:radial-gradient(80% 120% at 100% 50%,rgba(242,107,29,.16),transparent 60%),var(--bg2);overflow:hidden}
+.ebk h2{margin:16px 0 18px}.ebk .sub{margin-bottom:30px}
+.ebk ul{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:10px}
+.ebk li{display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
+.ebk li b{color:var(--ac);font-size:12px;letter-spacing:.1em}
+.ebk-img{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.ebk-img img{width:52%;height:auto;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ebk-img img+img{margin-left:-10%;margin-bottom:-4%}
+.ebk:hover .ebk-img img:first-child{transform:translateY(-6px) rotate(-1deg)}
+.ebk:hover .ebk-img img+img{transform:translateY(-4px) rotate(1deg)}
+@media(max-width:960px){.ebk{grid-template-columns:1fr;padding:36px 24px;gap:24px}.ebk-img{order:-1}.ebk-img img{width:48%}}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(max-width:960px){
@@ -140,7 +152,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a:hover
 <body>
 <nav id="nav"><div class="w">
   <a class="marca" href="#topo"><img src="/assets/logo-branca.svg" alt="Wilson Amorim | Comunicação Estratégica" width="158" height="22"></a>
-  <ul><li><a href="#metodo">Método DOC</a></li><li><a href="#solucoes">Soluções</a></li><li><a href="#cases">Clientes</a></li><li><a href="#faq">Dúvidas</a></li></ul>
+  <ul><li><a href="#metodo">Método DOC</a></li><li><a href="#solucoes">Soluções</a></li><li><a href="#cases">Clientes</a></li><li><a href="/ebooks/">Ebooks</a></li><li><a href="#faq">Dúvidas</a></li></ul>
   <a class="btn p" href="https://wa.me/5512996602626?text=Ol%C3%A1%2C%20Wilson.%20Quero%20conversar%20sobre%20a%20comunica%C3%A7%C3%A3o%20da%20minha%20empresa." target="_blank" rel="noopener">Falar comigo</a>
 </div></nav>
 
@@ -215,6 +227,19 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a:hover
   </div>
 </div></section>
 
+<section id="ebooks" style="padding-top:0"><div class="w">
+  <div class="ebk rv">
+    <div>
+      <div class="eye">Ebooks gratuitos</div>
+      <h2>Posicionamento <span class="grad">na prática.</span></h2>
+      <p class="sub">Guias práticos para você enxergar a sua empresa com os olhos de quem compra.</p>
+      <ul><li><b>01</b>Seis Bloqueadores do Posicionamento</li><li><b>02</b>Qual paleta combina com a sua empresa?</li></ul>
+      <a class="btn p" href="/ebooks/">Baixar os ebooks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+    </div>
+    <div class="ebk-img"><img src="/ebooks/img/seis-bloqueadores-mockup.webp" alt="Ebook Seis Bloqueadores do Posicionamento" width="900" height="1074" loading="lazy"><img src="/ebooks/img/paleta-da-marca-mockup.webp" alt="Guia de Cores da Marca" width="900" height="985" loading="lazy"></div>
+  </div>
+</div></section>
+
 <section style="padding-top:0"><div class="w">
   <div class="cab rv"><div class="eye">Por que comigo</div><h2>Direto com quem decide e executa.</h2></div>
   <div class="pq">
@@ -247,7 +272,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a:hover
 <footer><div class="w">
   <div><a class="marca" href="#topo"><img src="/assets/logo-branca.svg" alt="Wilson Amorim | Comunicação Estratégica" width="144" height="20" loading="lazy"></a>
     <p style="margin:16px 0 0;max-width:360px">Posicionamento e comunicação institucional estratégica para empresas e empresários. São José dos Campos-SP, atendimento em todo o Brasil.</p></div>
-  <div><h4>Comece</h4><ul><li><a href="/orcamento/">Orçamento</a></li><li><a href="/primeiropasso/">Briefing de marca</a></li><li><a href="/igreja/">Orçamento para igrejas</a></li><li><a href="/marcaigreja/">Briefing para igrejas</a></li></ul></div>
+  <div><h4>Comece</h4><ul><li><a href="/orcamento/">Orçamento</a></li><li><a href="/primeiropasso/">Briefing de marca</a></li><li><a href="/igreja/">Orçamento para igrejas</a></li><li><a href="/marcaigreja/">Briefing para igrejas</a></li><li><a href="/ebooks/">Ebooks gratuitos</a></li></ul></div>
   <div><h4>Contato</h4><ul><li><a href="https://wa.me/5512996602626" target="_blank" rel="noopener">(12) 99660-2626</a></li><li><a href="mailto:contato@wilsonamorim.com.br">contato@wilsonamorim.com.br</a></li><li><a href="https://www.instagram.com/wilsonamorimbr/" target="_blank" rel="noopener">@wilsonamorimbr</a></li><li><a href="https://www.linkedin.com/in/wilsonamorim/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
 </div><div class="w" style="display:block;margin-top:34px;font-size:12px">© 2026 Wilson Amorim. Todos os direitos reservados.</div></footer>
 
